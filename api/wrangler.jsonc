@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "obracost-api",
+  "main": "app/cloudflare_entry.py",
+  "compatibility_date": "2026-09-07",
+  "compatibility_flags": ["python_workers"],
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "obracost.chispareto.tech/api/*",
+      "zone_name": "chispareto.tech"
+    }
+  ],
+  "vars": {
+    "OBRACOST_WEB_ORIGINS": "*"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
